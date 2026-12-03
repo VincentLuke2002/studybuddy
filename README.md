@@ -1,10 +1,40 @@
-# StudyBuddy
+<p align="center">
+  <img src="docs/images/readme-banner.svg" alt="StudyBuddy — Find your study crew. Connect. Plan. Focus. Learn together." width="100%">
+</p>
 
-**Find your study crew. Plan a session. Learn together.**
+<h1 align="center">StudyBuddy</h1>
+
+<p align="center"><strong>Find your study crew. Plan a session. Learn together.</strong></p>
+
+<p align="center">
+  <a href="#getting-started">Get started</a> &nbsp;·&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+  <a href="#technology">Tech stack</a> &nbsp;·&nbsp;
+  <a href="#deployment">Deployment</a>
+</p>
+
+---
 
 StudyBuddy helps students discover classmates, organize study sessions, and stay connected through consent-based messaging. It brings buddy discovery, group collaboration, planning, and focus tools into a responsive web application.
 
-[Getting started](#getting-started) · [Features](#features) · [Project structure](#project-structure) · [Testing](#testing) · [Deployment](#deployment)
+## Screenshots
+
+Actual screenshots of the locally running application. Public pages are shown to keep account details and conversations private.
+
+### Desktop · Find your study crew
+
+![StudyBuddy landing page on desktop, showing the notebook-paper theme, lime accents, and study session cards](docs/images/landing-desktop.png)
+
+<table>
+  <tr>
+    <th width="72%">Account registration</th>
+    <th width="28%">Mobile experience</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/images/registration-desktop.png" alt="StudyBuddy account registration on desktop" width="100%"></td>
+    <td valign="top"><img src="docs/images/landing-mobile.png" alt="StudyBuddy landing page at a 390-pixel mobile viewport" width="100%"></td>
+  </tr>
+</table>
 
 ## Features
 
@@ -22,6 +52,18 @@ StudyBuddy helps students discover classmates, organize study sessions, and stay
 New installations start empty. **No demo accounts, real user records, private uploads, or database backups are included.**
 
 ## Technology
+
+<p>
+  <img src="https://img.shields.io/badge/PHP-8.3-777BB4?style=for-the-badge&amp;logo=php&amp;logoColor=white" alt="PHP 8.3">
+  <img src="https://img.shields.io/badge/MariaDB-11.4-003545?style=for-the-badge&amp;logo=mariadb&amp;logoColor=white" alt="MariaDB 11.4">
+  <img src="https://img.shields.io/badge/Apache-D22128?style=for-the-badge&amp;logo=apache&amp;logoColor=white" alt="Apache">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&amp;logo=css&amp;logoColor=white" alt="CSS">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 3.4">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Node.js-22+-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 22 or newer, for development tooling">
+</p>
 
 - **Server:** PHP 8.3, Apache, PDO MySQL
 - **Database:** MariaDB 11.4

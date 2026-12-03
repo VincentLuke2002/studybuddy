@@ -16,6 +16,7 @@ node_modules
 backups
 graphify-out
 tests
+docs
 test-results
 playwright-report
 coverage
