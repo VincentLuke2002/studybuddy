@@ -1,0 +1,14 @@
+{
+  "name": "studybuddy",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.input.css -o assets/css/tailwind.css --minify",
+    "test:messaging": "docker compose cp tests/messaging-fixture.php app:/tmp/messaging-fixture.php && node tests/messaging-e2e.cjs",
+    "test:security": "docker compose cp tests/security-http-fixture.php app:/tmp/security-http-fixture.php && node tests/security-http.cjs",
+    "test:navigation": "node tests/navigation-regression.cjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "playwright": "1.62.1"
+  }
+}

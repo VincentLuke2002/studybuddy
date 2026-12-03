@@ -1,0 +1,40 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.production.example
+!.env.vercel.example
+*.pem
+*.key
+
+# Private runtime data
+backups/
+storage/
+uploads/*
+!uploads/avatars/
+!uploads/messages/
+uploads/avatars/*
+uploads/messages/*
+!uploads/avatars/.gitkeep
+!uploads/messages/.gitkeep
+!uploads/messages/.htaccess
+*.sql
+*.sql.gz
+*.sqlite*
+
+# Dependencies and generated reports
+node_modules/
+graphify-out/
+test-results/
+playwright-report/
+coverage/
+*.log
+tests/remove-demo-accounts.php
+
+# Editor and OS files
+.idea/
+.vscode/
+.vercel/
+.DS_Store
+Thumbs.db
+Desktop.ini

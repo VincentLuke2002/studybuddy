@@ -1,0 +1,58 @@
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:80"
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "0"
+      APP_URL: ${APP_URL:?Set APP_URL to your public HTTPS URL}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Manila}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-studybuddy}
+      DB_USER: ${DB_USER:-studybuddy}
+      DB_PASS: ${DB_PASS:?Set a strong DB_PASS}
+      MAIL_HOST: ${MAIL_HOST:?Set your SMTP host}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USER: ${MAIL_USER:?Set your SMTP username}
+      MAIL_PASS: ${MAIL_PASS:?Set your SMTP password}
+      MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-tls}
+      MAIL_FROM: ${MAIL_FROM:?Set your verified sender address}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - avatars:/var/www/html/uploads/avatars
+      - message_uploads:/var/www/html/uploads/messages
+      - mail_logs:/var/www/html/storage/mail
+      - sessions:/var/lib/php/sessions
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-studybuddy}
+      MARIADB_USER: ${DB_USER:-studybuddy}
+      MARIADB_PASSWORD: ${DB_PASS:?Set a strong DB_PASS}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:?Set a different strong DB_ROOT_PASS}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  database:
+  avatars:
+  message_uploads:
+  mail_logs:
+  sessions:

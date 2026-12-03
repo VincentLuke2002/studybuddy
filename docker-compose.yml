@@ -1,0 +1,54 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: development
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Manila}
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-studybuddy}
+      DB_USER: ${DB_USER:-studybuddy}
+      DB_PASS: ${DB_PASS:-change-this-local-password}
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_FROM: ${MAIL_FROM:-no-reply@studybuddy.local}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - avatars:/var/www/html/uploads/avatars
+      - message_uploads:/var/www/html/uploads/messages
+      - mail_logs:/var/www/html/storage/mail
+      - sessions:/var/lib/php/sessions
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-studybuddy}
+      MARIADB_USER: ${DB_USER:-studybuddy}
+      MARIADB_PASSWORD: ${DB_PASS:-change-this-local-password}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-change-this-root-password}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "8025:8025"
+    restart: unless-stopped
+
+volumes:
+  database:
+  avatars:
+  message_uploads:
+  mail_logs:
+  sessions:
